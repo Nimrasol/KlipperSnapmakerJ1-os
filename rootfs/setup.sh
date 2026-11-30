@@ -171,13 +171,6 @@ chown -R pi:pi $HOME_DIR/printer_data
 # KlipperSnapmakerJ1: modules, configuration, KlipperScreen add-on, theme
 # and menu, calibration pictures and test prints
 su pi -c "$J1/install.sh"
-# Older J1 releases have no recovery hook.
-if [ -f "$J1/scripts/30-j1-links.conf" ]; then
-    for unit in klipper KlipperScreen; do
-        install -D -m 644 "$J1/scripts/30-j1-links.conf" \
-            "/etc/systemd/system/$unit.service.d/30-j1-links.conf"
-    done
-fi
 
 # Main controller firmware for the installed Klipper; j1-mcu-firmware
 # installs it on the first start
